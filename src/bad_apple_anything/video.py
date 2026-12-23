@@ -1,4 +1,4 @@
-"""Read a video file as a stream of black-and-white frames, using ffmpeg."""
+"""Read a video file as a stream of small frames, using ffmpeg."""
 
 import json
 import subprocess
@@ -22,7 +22,10 @@ class VideoInfo(NamedTuple):
 
 
 class Frame(NamedTuple):
-    """A black-and-white picture: one byte per pixel, row by row, 1 for white and 0 for black."""
+    """A picture with one byte per pixel, row by row.
+
+    Black-and-white frames use 1 for white and 0 for black. Gray frames use 0 to 255.
+    """
 
     width: int
     height: int
@@ -63,9 +66,9 @@ def binarize(gray: bytes, threshold: int = DEFAULT_THRESHOLD) -> bytes:
 
 
 def read_frames(
-    path: Path, width: int, height: int, threshold: int = DEFAULT_THRESHOLD
+    path: Path, width: int, height: int, threshold: int | None = DEFAULT_THRESHOLD
 ) -> Iterator[Frame]:
-    """Decode the video lazily, scaled to the given size."""
+    """Decode the video lazily, scaled to the given size. Without a threshold, frames are gray."""
     command = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-map", "0:v:0"]
     command += ["-vf", f"scale={width}:{height}:flags=area", "-pix_fmt", "gray"]
     command += ["-f", "rawvideo", "-"]
@@ -74,7 +77,8 @@ def read_frames(
     assert process.stdout is not None
     try:
         while len(gray := process.stdout.read(size)) == size:
-            yield Frame(width, height, binarize(gray, threshold))
+            pixels = gray if threshold is None else binarize(gray, threshold)
+            yield Frame(width, height, pixels)
     finally:
         process.kill()
         process.stdout.close()

@@ -21,16 +21,21 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument(
         "--video", type=Path, default=DEFAULT_VIDEO, help="video file (default: %(default)s)"
     )
-    common.add_argument(
+    common.add_argument("--no-audio", action="store_true", help="play without sound")
+
+    targets = parser.add_subparsers(dest="target", metavar="target")
+    blocks = targets.add_parser(
+        "terminal", parents=[common], help="play in this terminal with half blocks"
+    )
+    blocks.add_argument(
         "--threshold",
         type=int,
         default=DEFAULT_THRESHOLD,
         help="gray level from 0 to 255 that counts as white (default: %(default)s)",
     )
-    common.add_argument("--no-audio", action="store_true", help="play without sound")
-
-    targets = parser.add_subparsers(dest="target", metavar="target")
-    targets.add_parser("terminal", parents=[common], help="play in this terminal")
+    targets.add_parser(
+        "ascii", parents=[common], help="play in this terminal with ASCII characters"
+    )
     return parser
 
 
@@ -41,10 +46,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_help()
         return 0
     if not sys.stdout.isatty():
-        print("error: the terminal target needs a terminal to draw on", file=sys.stderr)
+        print(f"error: the {args.target} target needs a terminal to draw on", file=sys.stderr)
         return 1
     try:
-        stats = terminal.run(args.video, args.threshold, audio=not args.no_audio)
+        if args.target == "ascii":
+            stats = terminal.run_ascii(args.video, not args.no_audio)
+        else:
+            stats = terminal.run_blocks(args.video, not args.no_audio, args.threshold)
     except VideoError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

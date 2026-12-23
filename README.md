@@ -1,7 +1,7 @@
 # bad-apple-anything
 
 Bad Apple!! running in programs that were never meant to play video. So far that means the terminal,
-Neovim, htop and LibreOffice Calc.
+Neovim, htop, LibreOffice Calc and Firefox.
 
 [PLAN.md](PLAN.md) has the programs I want to try next, and [DEVLOG.md](DEVLOG.md) has what is done.
 
@@ -91,6 +91,21 @@ LibreOffice starts with a temporary profile, so it leaves your settings and docu
 window to stop. If you get an error about `uno`, make `.venv` again with your system's Python, because
 LibreOffice's Python module only works with that version.
 
+### Firefox
+
+```sh
+.venv/bin/bad-apple-anything firefox
+```
+
+![The scene made of checkboxes on a page in Firefox](docs/firefox.gif)
+
+A page with 6912 checkboxes, 96 by 72. Checked means white. I get about 27 frames per second, or a
+steady 30 with `--columns 64`. You can click the boxes while it plays, but the next frame puts them
+back.
+
+The page comes from a small server that only your own computer can reach. Firefox opens it with a
+temporary profile, away from your tabs and history. Close the window to stop.
+
 ### Options
 
 | Option | Meaning |
@@ -98,7 +113,7 @@ LibreOffice's Python module only works with that version.
 | `--video PATH` | Play another file |
 | `--no-audio` | Play without sound |
 | `--threshold N` | Gray level (0 to 255) where white starts, 128 by default. `ascii` and `htop` do not have it |
-| `--columns N` | Cells per row in `calc`, 96 by default |
+| `--columns N` | Pixels per row in `calc` and `firefox`, 96 by default |
 
 ## Development
 

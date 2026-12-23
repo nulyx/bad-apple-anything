@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bad Apple!!</title>
+<style>
+  :root { color-scheme: dark; accent-color: white; background: black; }
+  body { margin: 0; height: 100vh; display: grid; place-content: center; overflow: hidden; }
+  #boxes { display: grid; grid-template-columns: repeat(var(--columns), var(--size)); }
+  input { width: var(--size); height: var(--size); margin: 0; }
+</style>
+<div id="boxes"></div>
+<script>
+  const [columns, rows] = location.hash.slice(1).split("x").map(Number);
+  const root = document.documentElement;
+  const boxes = Array.from({ length: columns * rows }, () => {
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    return box;
+  });
+  root.style.setProperty("--columns", columns);
+  document.getElementById("boxes").append(...boxes);
+
+  function resize() {
+    const size = Math.min(innerWidth / columns, innerHeight / rows);
+    root.style.setProperty("--size", `${Math.max(1, Math.floor(size))}px`);
+  }
+  addEventListener("resize", resize);
+  resize();
+
+  // Asking for the next frame tells the program that the last one is on the screen.
+  async function next() {
+    const response = await fetch("/frame", { method: "POST" });
+    const pixels = new Uint8Array(await response.arrayBuffer());
+    requestAnimationFrame(() => {
+      pixels.forEach((pixel, i) => {
+        if (boxes[i].checked !== (pixel === 1)) boxes[i].checked = pixel === 1;
+      });
+      setTimeout(next); // runs after the browser has painted
+    });
+  }
+  next();
+</script>
+</html>

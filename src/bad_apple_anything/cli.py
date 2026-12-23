@@ -7,7 +7,7 @@ from pathlib import Path
 
 from bad_apple_anything import __version__
 from bad_apple_anything.playback import Stats, TargetError
-from bad_apple_anything.targets import calc, htop, neovim, terminal
+from bad_apple_anything.targets import calc, firefox, htop, neovim, terminal
 from bad_apple_anything.video import DEFAULT_THRESHOLD, DEFAULT_VIDEO, VideoError
 
 # Targets that draw in the terminal they are started from.
@@ -44,15 +44,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     targets.add_parser("neovim", parents=[black_and_white], help="play in a Neovim buffer")
     targets.add_parser("htop", parents=[common], help="play in the process list of htop")
-    calc_parser = targets.add_parser(
-        "calc", parents=[black_and_white], help="play in a LibreOffice Calc sheet"
-    )
-    calc_parser.add_argument(
-        "--columns",
-        type=int,
-        default=calc.DEFAULT_COLUMNS,
-        help="cells in each row, more is sharper but slower (default: %(default)s)",
-    )
+    for name, default, description in (
+        ("calc", calc.DEFAULT_COLUMNS, "play in a LibreOffice Calc sheet"),
+        ("firefox", firefox.DEFAULT_COLUMNS, "play with checkboxes in Firefox"),
+    ):
+        target = targets.add_parser(name, parents=[black_and_white], help=description)
+        target.add_argument(
+            "--columns",
+            type=int,
+            default=default,
+            help="pixels in each row, more is sharper but slower (default: %(default)s)",
+        )
     return parser
 
 
@@ -70,6 +72,9 @@ def run_target(args: argparse.Namespace) -> Stats:
         case "calc":
             print("Starting LibreOffice. Close its window or press Ctrl+C to stop.", flush=True)
             return calc.run(args.video, audio, args.threshold, args.columns)
+        case "firefox":
+            print("Starting Firefox. Close its window or press Ctrl+C to stop.", flush=True)
+            return firefox.run(args.video, audio, args.threshold, args.columns)
         case _:
             raise ValueError(f"unknown target: {args.target}")
 

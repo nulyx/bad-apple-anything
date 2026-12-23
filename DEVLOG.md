@@ -15,4 +15,8 @@ What got done, newest day first. Ideas for later are in [PLAN.md](PLAN.md).
   call got 25, so that is what it uses.
 - `htop` starts a process for every row and has it overwrite its own command line. Half blocks showed up
   as spaces, so it draws with ASCII characters.
+- `firefox` fills a page with checkboxes. The page asks for a frame, ticks the boxes and asks for the
+  next one after it has painted, so the program knows when Firefox is falling behind. In an 8 second
+  clip it showed 238 of 240 frames at 64x48, 219 at 96x72 and 162 at 128x96.
+- Version 0.2.0.
 - The README has a GIF of each target.

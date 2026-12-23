@@ -1,7 +1,7 @@
 # bad-apple-anything
 
 Bad Apple!! running in programs that were never meant to play video. So far that means the terminal,
-Neovim, htop, LibreOffice Calc and Firefox.
+Neovim, htop, LibreOffice Calc, Firefox and the desktop itself.
 
 [PLAN.md](PLAN.md) has the programs I want to try next, and [DEVLOG.md](DEVLOG.md) has what is done.
 
@@ -106,6 +106,22 @@ back.
 The page comes from a small server that only your own computer can reach. Firefox opens it with a
 temporary profile, away from your tabs and history. Close the window to stop.
 
+### Desktop windows
+
+```sh
+.venv/bin/bad-apple-anything windows
+```
+
+![The scene made of windows of different sizes on a black screen](docs/windows.gif)
+
+This one takes over the screen. The white part of each frame is cut into rectangles, and every
+rectangle is a window. Most frames need about 30 of them, the busiest close to 100. Press `Esc` or `q`,
+or click a window, to stop.
+
+The windows are placed through X11, without asking the window manager, so the desktop you use should
+not matter. On Wayland it needs XWayland. I have only tried it on KDE Plasma. Moving this many windows
+is slow: my laptop gets about 19 frames per second on battery. `--columns 32` is faster.
+
 ### Options
 
 | Option | Meaning |
@@ -113,7 +129,7 @@ temporary profile, away from your tabs and history. Close the window to stop.
 | `--video PATH` | Play another file |
 | `--no-audio` | Play without sound |
 | `--threshold N` | Gray level (0 to 255) where white starts, 128 by default. `ascii` and `htop` do not have it |
-| `--columns N` | Pixels per row in `calc` and `firefox`, 96 by default |
+| `--columns N` | Pixels per row: 96 by default in `calc` and `firefox`, 48 in `windows` |
 
 ## Development
 

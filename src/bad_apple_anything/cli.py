@@ -7,7 +7,7 @@ from pathlib import Path
 
 from bad_apple_anything import __version__
 from bad_apple_anything.playback import Stats, TargetError
-from bad_apple_anything.targets import calc, firefox, htop, neovim, terminal
+from bad_apple_anything.targets import calc, firefox, htop, neovim, terminal, windows
 from bad_apple_anything.video import DEFAULT_THRESHOLD, DEFAULT_VIDEO, VideoError
 
 # Targets that draw in the terminal they are started from.
@@ -47,6 +47,7 @@ def build_parser() -> argparse.ArgumentParser:
     for name, default, description in (
         ("calc", calc.DEFAULT_COLUMNS, "play in a LibreOffice Calc sheet"),
         ("firefox", firefox.DEFAULT_COLUMNS, "play with checkboxes in Firefox"),
+        ("windows", windows.DEFAULT_COLUMNS, "play with desktop windows"),
     ):
         target = targets.add_parser(name, parents=[black_and_white], help=description)
         target.add_argument(
@@ -75,6 +76,9 @@ def run_target(args: argparse.Namespace) -> Stats:
         case "firefox":
             print("Starting Firefox. Close its window or press Ctrl+C to stop.", flush=True)
             return firefox.run(args.video, audio, args.threshold, args.columns)
+        case "windows":
+            print("Press Esc or Q, or click one of the windows, to stop.", flush=True)
+            return windows.run(args.video, audio, args.threshold, args.columns)
         case _:
             raise ValueError(f"unknown target: {args.target}")
 

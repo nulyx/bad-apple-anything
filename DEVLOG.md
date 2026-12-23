@@ -2,6 +2,16 @@
 
 What got done, newest day first. Ideas for later are in [PLAN.md](PLAN.md).
 
+## 2026-12-24
+
+- `windows` plays the video with desktop windows. My first try used normal ones, but KDE would not make
+  them small enough or let them leave the screen, and it ran at 3 fps. Now they skip the window manager
+  and the program draws the title bars itself.
+- Always cutting out the largest rectangle first took 25 ms for a 64x48 frame. Doing that only for the
+  big ones, and joining what is left row by row, takes about 5.
+- Red and blue were swapped in the Calc and Firefox GIFs. Fixed.
+- Version 0.3.0.
+
 ## 2026-12-23
 
 - Set up the Python project with pytest and ruff.

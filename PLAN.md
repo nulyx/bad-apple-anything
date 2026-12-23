@@ -2,12 +2,11 @@
 
 In the order I want to build them. Finished things move to [DEVLOG.md](DEVLOG.md).
 
-## Next: Wireshark
+## Next: Firefox
 
-- [ ] Draw a single frame with one packet per row, to see if scrolling is fast enough
-- [ ] Play the video if it is
+A page full of checkboxes, where a checked box is a white pixel.
 
-## Later
-
-1. Audacity. This needs a sound file whose spectrogram looks like the video.
-2. Blender or Minecraft, with cubes as pixels.
+- [ ] Serve the page from Python, on this computer only
+- [ ] Open it in a Firefox window with a temporary profile
+- [ ] Send only the boxes that changed, and skip frames when the page falls behind
+- [ ] Start at 64x48 boxes and try 96x72 if that runs well

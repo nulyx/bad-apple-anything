@@ -1,9 +1,9 @@
 # bad-apple-anything
 
-Play Bad Apple!! on anything: a collection of odd programs made to show the video.
+Bad Apple!! running in programs that were never meant to play video. So far that means the terminal,
+Neovim and LibreOffice Calc.
 
-So far it plays in the terminal, Neovim and LibreOffice Calc. See [PLAN.md](PLAN.md) for what is planned and [DEVLOG.md](DEVLOG.md) for what
-has been added.
+[PLAN.md](PLAN.md) has the programs I want to try next, and [DEVLOG.md](DEVLOG.md) has what is done.
 
 ## Setup
 
@@ -14,78 +14,79 @@ python3 -m venv .venv
 
 ## Video
 
-The video is not part of this repository, because it is copyrighted. Get it from the
-[Bad Apple!! shadow art video on YouTube](https://www.youtube.com/watch?v=FtutLA63Cp8) and save it as
-`media/bad-apple.mp4`. Git ignores the `media/` folder.
-
-With [yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed, run this from the repository
-root:
+The video is copyrighted, so you have to download it yourself. I use the
+[this upload on YouTube](https://www.youtube.com/watch?v=FtutLA63Cp8). With
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg installed, this saves it as
+`media/bad-apple.mp4`:
 
 ```sh
 yt-dlp -f "bv[height<=480][ext=mp4][vcodec^=avc1]+ba[ext=m4a]" \
   -o "media/bad-apple.%(ext)s" "https://www.youtube.com/watch?v=FtutLA63Cp8"
 ```
 
-If you use another copy, pick a 4:3 one without black bars at the sides.
+Other copies work too, as long as they are 4:3 with no black bars at the sides.
 
 ## Usage
 
-You need ffmpeg, including `ffprobe` and `ffplay`. Run the commands from the repository root. The
-picture fills the terminal, so a smaller font gives more detail. Press Ctrl+C to stop.
+Run everything from the repository root. You need ffmpeg, along with the `ffprobe` and `ffplay` that
+come with it. Ctrl+C stops playback.
 
 ### Terminal
-
-Half blocks, two pixels per character:
 
 ```sh
 .venv/bin/bad-apple-anything terminal
 ```
 
-![Bad Apple!! drawn with half blocks in a terminal](docs/terminal.gif)
+![Black-and-white silhouettes made of half blocks](docs/terminal.gif)
+
+Every character is a half block, so it holds two pixels. The picture is as big as the terminal, and
+shrinking the font makes it a lot sharper.
 
 ### ASCII
-
-Classic ASCII art, with characters for the gray levels:
 
 ```sh
 .venv/bin/bad-apple-anything ascii
 ```
 
-![Bad Apple!! drawn with ASCII characters in a terminal](docs/ascii.gif)
+![The same scene made of ASCII characters](docs/ascii.gif)
+
+This one has half the resolution of `terminal`, but it can show gray, which softens the edges.
 
 ### Neovim
-
-The picture is the text of a buffer, edited from outside the editor. This needs `nvim` installed. It
-ignores your own configuration. Press `q` to quit.
 
 ```sh
 .venv/bin/bad-apple-anything neovim
 ```
 
-![Bad Apple!! drawn as text in a Neovim buffer](docs/neovim.gif)
+![The scene as numbered lines of text in Neovim](docs/neovim.gif)
+
+This opens Neovim and rewrites a text buffer for every frame. Your own config is not loaded. Press `q`
+to quit.
 
 ### LibreOffice Calc
-
-One cell per pixel, drawn with background colors. This needs LibreOffice with its Python bridge
-(`uno`), and a `.venv` made with the system's Python. It uses a temporary profile, so your own settings
-and documents are not touched. Close the window to stop.
 
 ```sh
 .venv/bin/bad-apple-anything calc
 ```
 
-![Bad Apple!! drawn with cell colors in LibreOffice Calc](docs/calc.gif)
+![The scene in a spreadsheet, one colored cell per pixel](docs/calc.gif)
 
-More cells give a sharper picture but fewer frames per second. If it stutters, try `--columns 64`.
+Each pixel is a cell with a black or white background. At the default 96x72 cells I get 23 to 27 frames
+per second, and late frames are skipped to stay in sync with the sound. If that is too choppy, try
+`--columns 64`.
+
+LibreOffice starts with a temporary profile, so it leaves your settings and documents alone. Close the
+window to stop. If you get an error about `uno`, make `.venv` again with your system's Python, because
+LibreOffice's Python module only works with that version.
 
 ### Options
 
 | Option | Meaning |
 |---|---|
-| `--video PATH` | Play another file instead of `media/bad-apple.mp4` |
-| `--threshold N` | Gray level from 0 to 255 that counts as white (default 128), not for `ascii` |
-| `--columns N` | Cells in each row (default 96), `calc` only |
+| `--video PATH` | Play another file |
 | `--no-audio` | Play without sound |
+| `--threshold N` | Gray level (0 to 255) where white starts, 128 by default. `ascii` does not have it |
+| `--columns N` | Cells per row in `calc`, 96 by default |
 
 ## Development
 

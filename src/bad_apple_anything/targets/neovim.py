@@ -49,7 +49,7 @@ def run(video: Path, audio: bool, threshold: int) -> Stats:
     with tempfile.TemporaryDirectory(prefix="bad-apple-") as directory:
         socket = Path(directory) / "nvim.sock"
         try:
-            # --clean ignores the user's configuration, so that the result is predictable.
+            # --clean skips the user's config, which could change the colors or layout.
             process = subprocess.Popen(["nvim", "--clean", "--listen", str(socket)])
         except FileNotFoundError:
             raise TargetError("nvim not found: install Neovim first") from None

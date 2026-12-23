@@ -1,16 +1,15 @@
 # Plan
 
-Planned features, in the order we intend to build them. When one is finished, remove it from here and
-add it to [DEVLOG.md](DEVLOG.md).
+In the order I want to build them. Finished things move to [DEVLOG.md](DEVLOG.md).
 
 ## Next: htop
 
-- [ ] Extract a shared target interface, now that three different kinds of targets work
-- [ ] Fake processes whose names form the rows of the picture
+- [ ] Clean up what the targets have in common, now that there are three different kinds
+- [ ] Start fake processes whose names are the rows of the picture
 
-## Later targets
+## Later
 
-1. **Wireshark**: packets whose list rows form the picture. Try a single frame first to check how
-   smooth it can be.
-2. **Audacity**: generate an audio file whose spectrogram shows the frames.
-3. **Blender or Minecraft**: cubes or blocks as pixels.
+1. Wireshark, with one packet per row of the picture. Scrolling might be too slow, so draw a single
+   frame first and see.
+2. Audacity. This needs a sound file whose spectrogram looks like the video.
+3. Blender or Minecraft, with cubes as pixels.

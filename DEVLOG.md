@@ -6,3 +6,6 @@ Features that have been added, newest first. Planned work is in [PLAN.md](PLAN.m
 
 - Added the Python project skeleton: src layout, `pyproject.toml`, pytest and ruff.
 - Added the `bad-apple-anything` command with `--help` and `--version`.
+- Added the video core: ffmpeg decodes, scales and converts the video to black-and-white frames.
+- Added playback that follows the sound position reported by ffplay and skips late frames.
+- Added the `terminal` target, which draws two pixels per character with half blocks.

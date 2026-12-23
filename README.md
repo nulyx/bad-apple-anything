@@ -2,7 +2,7 @@
 
 Play Bad Apple!! on anything: a collection of odd programs made to show the video.
 
-There is no playback yet. See [PLAN.md](PLAN.md) for what is planned and [DEVLOG.md](DEVLOG.md) for what
+So far it plays in the terminal. See [PLAN.md](PLAN.md) for what is planned and [DEVLOG.md](DEVLOG.md) for what
 has been added.
 
 ## Setup
@@ -30,9 +30,19 @@ If you use another copy, pick a 4:3 one without black bars at the sides.
 
 ## Usage
 
+You need ffmpeg, including `ffprobe` and `ffplay`. Run this from the repository root:
+
 ```sh
-.venv/bin/bad-apple-anything --version
+.venv/bin/bad-apple-anything terminal
 ```
+
+The picture fills the terminal, so a smaller font gives more detail. Press Ctrl+C to stop.
+
+| Option | Meaning |
+|---|---|
+| `--video PATH` | Play another file instead of `media/bad-apple.mp4` |
+| `--threshold N` | Gray level from 0 to 255 that counts as white (default 128) |
+| `--no-audio` | Play without sound |
 
 ## Development
 

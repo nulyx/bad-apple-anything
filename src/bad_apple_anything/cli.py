@@ -7,8 +7,11 @@ from pathlib import Path
 
 from bad_apple_anything import __version__
 from bad_apple_anything.playback import TargetError
-from bad_apple_anything.targets import neovim, terminal
+from bad_apple_anything.targets import calc, neovim, terminal
 from bad_apple_anything.video import DEFAULT_THRESHOLD, DEFAULT_VIDEO, VideoError
+
+# Targets that draw in the terminal they are started from.
+TERMINAL_TARGETS = ("terminal", "ascii", "neovim")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -40,6 +43,15 @@ def build_parser() -> argparse.ArgumentParser:
         "ascii", parents=[common], help="play in this terminal with ASCII characters"
     )
     targets.add_parser("neovim", parents=[black_and_white], help="play in a Neovim buffer")
+    calc_parser = targets.add_parser(
+        "calc", parents=[black_and_white], help="play in a LibreOffice Calc sheet"
+    )
+    calc_parser.add_argument(
+        "--columns",
+        type=int,
+        default=calc.DEFAULT_COLUMNS,
+        help="cells in each row, more is sharper but slower (default: %(default)s)",
+    )
     return parser
 
 
@@ -49,7 +61,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.target is None:
         parser.print_help()
         return 0
-    if not sys.stdout.isatty():
+    if args.target in TERMINAL_TARGETS and not sys.stdout.isatty():
         print(f"error: the {args.target} target needs a terminal to draw on", file=sys.stderr)
         return 1
     try:
@@ -57,6 +69,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             stats = terminal.run_ascii(args.video, not args.no_audio)
         elif args.target == "neovim":
             stats = neovim.run(args.video, not args.no_audio, args.threshold)
+        elif args.target == "calc":
+            print("Starting LibreOffice. Close its window or press Ctrl+C to stop.", flush=True)
+            stats = calc.run(args.video, not args.no_audio, args.threshold, args.columns)
         else:
             stats = terminal.run_blocks(args.video, not args.no_audio, args.threshold)
     except (VideoError, TargetError) as error:

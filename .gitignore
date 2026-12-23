@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Source media (large and copyrighted, keep it local)
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.ogg

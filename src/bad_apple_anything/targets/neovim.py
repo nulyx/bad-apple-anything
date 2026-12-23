@@ -8,8 +8,8 @@ from pathlib import Path
 import pynvim
 
 from bad_apple_anything.playback import Stats, StopPlayback, TargetError, play_video
-from bad_apple_anything.targets.terminal import render_blocks
-from bad_apple_anything.video import Frame, fit, probe, read_frames
+from bad_apple_anything.text import blocks_size, render_blocks
+from bad_apple_anything.video import Frame, probe, read_frames
 
 START_TIMEOUT = 10.0
 QUIT_TIMEOUT = 2.0
@@ -57,8 +57,7 @@ def run(video: Path, audio: bool, threshold: int) -> Stats:
             nvim = _connect(process, socket)
             columns, lines = nvim.exec_lua(SETUP)
             buffer = nvim.current.buffer.number
-            width, height = fit((info.width, info.height), (columns, lines * 2))
-            height = max(2, height - height % 2)
+            width, height = blocks_size(info, columns, lines)
 
             def draw(frame: Frame) -> None:
                 try:

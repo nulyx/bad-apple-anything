@@ -1,4 +1,4 @@
-from bad_apple_anything.targets.terminal import render_ascii, render_blocks
+from bad_apple_anything.text import render_ascii, render_blocks
 from bad_apple_anything.video import Frame
 
 

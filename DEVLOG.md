@@ -11,3 +11,4 @@ Features that have been added, newest first. Planned work is in [PLAN.md](PLAN.m
 - Added the `terminal` target, which draws two pixels per character with half blocks.
 - Added the `ascii` target, which draws gray levels with ASCII characters.
 - Added a demo GIF for each target to the README.
+- Added the `neovim` target, which edits a Neovim buffer over its RPC socket.

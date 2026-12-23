@@ -1,4 +1,4 @@
-from bad_apple_anything.playback import parse_position, play
+from bad_apple_anything.playback import StopPlayback, parse_position, play
 from bad_apple_anything.video import Frame
 
 
@@ -49,3 +49,13 @@ def test_parse_position() -> None:
     assert parse_position(b"   1.23 M-A: -0.000 fd=0\r   1.26 M-A:  0.000 fd=0\r") == 1.26
     assert parse_position(b"    nan M-A:    nan fd=0\r") is None
     assert parse_position(b"  -0.03 M-A:  0.000 fd=0\r") == -0.03
+
+
+def test_play_ends_when_the_target_closes() -> None:
+    time = FakeTime()
+
+    def draw(frame: Frame) -> None:
+        if frame.pixels[0] == 2:
+            raise StopPlayback
+
+    assert play(numbered_frames(5), 4, time.position, draw, time.sleep) == (2, 0)

@@ -16,6 +16,14 @@ AUDIO_START_TIMEOUT = 3.0
 MAX_SLEEP = 0.05
 
 
+class TargetError(Exception):
+    """A target program cannot be used."""
+
+
+class StopPlayback(Exception):
+    """Raised by a target's draw function when its program has been closed."""
+
+
 class Stats(NamedTuple):
     shown: int
     skipped: int
@@ -101,7 +109,10 @@ def play(
     draw: Callable[[Frame], None],
     sleep: Callable[[float], None] = time.sleep,
 ) -> Stats:
-    """Draw each frame when the position reaches it, skipping frames whose time has passed."""
+    """Draw each frame when the position reaches it, skipping frames whose time has passed.
+
+    Playback ends early if drawing raises StopPlayback.
+    """
     shown = skipped = 0
     for index, frame in enumerate(frames):
         due = index / fps
@@ -110,6 +121,19 @@ def play(
         if -wait > 1 / fps:
             skipped += 1
             continue
-        draw(frame)
+        try:
+            draw(frame)
+        except StopPlayback:
+            break
         shown += 1
     return Stats(shown, skipped)
+
+
+def play_video(
+    video: Path, frames: Iterable[Frame], fps: float, audio: bool, draw: Callable[[Frame], None]
+) -> Stats:
+    """Play the frames, in time with the video's sound if audio is on."""
+    if audio:
+        with AudioClock(video) as clock:
+            return play(frames, fps, clock.position, draw)
+    return play(frames, fps, WallClock().position, draw)

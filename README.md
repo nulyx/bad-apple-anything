@@ -2,7 +2,7 @@
 
 Play Bad Apple!! on anything: a collection of odd programs made to show the video.
 
-So far it plays in the terminal. See [PLAN.md](PLAN.md) for what is planned and [DEVLOG.md](DEVLOG.md) for what
+So far it plays in the terminal and in Neovim. See [PLAN.md](PLAN.md) for what is planned and [DEVLOG.md](DEVLOG.md) for what
 has been added.
 
 ## Setup
@@ -53,12 +53,23 @@ Classic ASCII art, with characters for the gray levels:
 
 ![Bad Apple!! drawn with ASCII characters in a terminal](docs/ascii.gif)
 
+### Neovim
+
+The picture is the text of a buffer, edited from outside the editor. This needs `nvim` installed. It
+ignores your own configuration. Press `q` to quit.
+
+```sh
+.venv/bin/bad-apple-anything neovim
+```
+
+![Bad Apple!! drawn as text in a Neovim buffer](docs/neovim.gif)
+
 ### Options
 
 | Option | Meaning |
 |---|---|
 | `--video PATH` | Play another file instead of `media/bad-apple.mp4` |
-| `--threshold N` | Gray level from 0 to 255 that counts as white (default 128), `terminal` only |
+| `--threshold N` | Gray level from 0 to 255 that counts as white (default 128), not for `ascii` |
 | `--no-audio` | Play without sound |
 
 ## Development

@@ -5,7 +5,7 @@ import sys
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
-from bad_apple_anything.playback import AudioClock, Stats, WallClock, play
+from bad_apple_anything.playback import Stats, play_video
 from bad_apple_anything.video import Frame, fit, probe, read_frames
 
 # Indexed by [top pixel][bottom pixel].
@@ -75,10 +75,7 @@ def _show(
 
     sys.stdout.write(ENTER)
     try:
-        if audio:
-            with AudioClock(video) as clock:
-                return play(frames, fps, clock.position, draw)
-        return play(frames, fps, WallClock().position, draw)
+        return play_video(video, frames, fps, audio, draw)
     finally:
         sys.stdout.write(LEAVE)
         sys.stdout.flush()

@@ -1,7 +1,7 @@
 # bad-apple-anything
 
 Bad Apple!! running in programs that were never meant to play video. So far that means the terminal,
-Neovim, htop, LibreOffice Calc, Firefox and the desktop itself.
+Neovim, htop, LibreOffice Calc, Firefox, the Dolphin file manager and the desktop itself.
 
 [PLAN.md](PLAN.md) has the programs I want to try next, and [DEVLOG.md](DEVLOG.md) has what is done.
 
@@ -106,6 +106,22 @@ back.
 The page comes from a small server that only your own computer can reach. Firefox opens it with a
 temporary profile, away from your tabs and history. Close the window to stop.
 
+### Dolphin
+
+```sh
+.venv/bin/bad-apple-anything dolphin
+```
+
+![A Dolphin window where white and black file icons form the scene](docs/dolphin.gif)
+
+Every pixel is an empty file in a temporary folder. Files ending in `.white` and `.black` have their own
+icons, so the video plays by renaming files. Dolphin starts with temporary settings and leaves yours
+alone. I tried it with Dolphin 26.12.
+
+It plays every second frame, 15 per second. The default is 24 pixels per row, which makes 720 files. With
+many more than that, Dolphin falls behind. The window is about 1080x870 pixels and grows with
+`--columns`.
+
 ### Desktop windows
 
 ```sh
@@ -129,7 +145,7 @@ is slow: my laptop gets about 19 frames per second on battery. `--columns 32` is
 | `--video PATH` | Play another file |
 | `--no-audio` | Play without sound |
 | `--threshold N` | Gray level (0 to 255) where white starts, 128 by default. `ascii` and `htop` do not have it |
-| `--columns N` | Pixels per row: 96 by default in `calc` and `firefox`, 48 in `windows` |
+| `--columns N` | Pixels per row: 96 by default in `calc` and `firefox`, 48 in `windows`, 24 in `dolphin` |
 
 ## Development
 

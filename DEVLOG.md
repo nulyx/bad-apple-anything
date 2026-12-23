@@ -9,8 +9,13 @@ What got done, newest day first. Ideas for later are in [PLAN.md](PLAN.md).
   and the program draws the title bars itself.
 - Always cutting out the largest rectangle first took 25 ms for a 64x48 frame. Doing that only for the
   big ones, and joining what is left row by row, takes about 5.
+- `dolphin` plays the video with file icons. Left alone, Dolphin looks for changes about twice a second,
+  so the program tells it about every rename over D-Bus.
+- Changing the content of the files and keeping their names looked faster, but Dolphin reads content in
+  the background and the picture was a mix of old and new frames. With names the picture is right, up to
+  about 800 files. At 1472 files it got through 69 of 150 frames.
 - Red and blue were swapped in the Calc and Firefox GIFs. Fixed.
-- Version 0.3.0.
+- Versions 0.3.0 and 0.4.0.
 
 ## 2026-12-23
 

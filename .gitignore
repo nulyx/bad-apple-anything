@@ -11,6 +11,7 @@ dist/
 .ruff_cache/
 
 # Source media (large and copyrighted, keep it local)
+media/
 *.mp4
 *.mkv
 *.webm

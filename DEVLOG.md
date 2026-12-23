@@ -10,3 +10,4 @@ Features that have been added, newest first. Planned work is in [PLAN.md](PLAN.m
 - Added playback that follows the sound position reported by ffplay and skips late frames.
 - Added the `terminal` target, which draws two pixels per character with half blocks.
 - Added the `ascii` target, which draws gray levels with ASCII characters.
+- Added a demo GIF for each target to the README.

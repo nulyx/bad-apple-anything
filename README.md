@@ -30,14 +30,30 @@ If you use another copy, pick a 4:3 one without black bars at the sides.
 
 ## Usage
 
-You need ffmpeg, including `ffprobe` and `ffplay`. Run this from the repository root:
+You need ffmpeg, including `ffprobe` and `ffplay`. Run the commands from the repository root. The
+picture fills the terminal, so a smaller font gives more detail. Press Ctrl+C to stop.
+
+### Terminal
+
+Half blocks, two pixels per character:
 
 ```sh
-.venv/bin/bad-apple-anything terminal  # half blocks, sharper
-.venv/bin/bad-apple-anything ascii     # classic ASCII art
+.venv/bin/bad-apple-anything terminal
 ```
 
-The picture fills the terminal, so a smaller font gives more detail. Press Ctrl+C to stop.
+![Bad Apple!! drawn with half blocks in a terminal](docs/terminal.gif)
+
+### ASCII
+
+Classic ASCII art, with characters for the gray levels:
+
+```sh
+.venv/bin/bad-apple-anything ascii
+```
+
+![Bad Apple!! drawn with ASCII characters in a terminal](docs/ascii.gif)
+
+### Options
 
 | Option | Meaning |
 |---|---|

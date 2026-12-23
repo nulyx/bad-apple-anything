@@ -1,7 +1,7 @@
 # bad-apple-anything
 
 Bad Apple!! running in programs that were never meant to play video. So far that means the terminal,
-Neovim and LibreOffice Calc.
+Neovim, htop and LibreOffice Calc.
 
 [PLAN.md](PLAN.md) has the programs I want to try next, and [DEVLOG.md](DEVLOG.md) has what is done.
 
@@ -63,6 +63,18 @@ This one has half the resolution of `terminal`, but it can show gray, which soft
 This opens Neovim and rewrites a text buffer for every frame. Your own config is not loaded. Press `q`
 to quit.
 
+### htop
+
+```sh
+.venv/bin/bad-apple-anything htop
+```
+
+![The scene in htop, where each row is the name of a process](docs/htop.gif)
+
+Every row is a real process that keeps changing its own name. htop refreshes at most ten times a
+second, so this runs at 10 fps. It also blanks out everything except ASCII in process names, which is
+why there are no half blocks here. Linux only. Press `q` to quit.
+
 ### LibreOffice Calc
 
 ```sh
@@ -85,7 +97,7 @@ LibreOffice's Python module only works with that version.
 |---|---|
 | `--video PATH` | Play another file |
 | `--no-audio` | Play without sound |
-| `--threshold N` | Gray level (0 to 255) where white starts, 128 by default. `ascii` does not have it |
+| `--threshold N` | Gray level (0 to 255) where white starts, 128 by default. `ascii` and `htop` do not have it |
 | `--columns N` | Cells per row in `calc`, 96 by default |
 
 ## Development

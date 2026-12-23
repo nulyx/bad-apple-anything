@@ -13,4 +13,6 @@ What got done, newest day first. Ideas for later are in [PLAN.md](PLAN.md).
 - `calc` colors spreadsheet cells. I tried three ways to do it. Conditional formatting dropped to 8 fps
   at 96x72 cells and coloring runs of cells one by one got 13. Coloring all changed cells in a single
   call got 25, so that is what it uses.
+- `htop` starts a process for every row and has it overwrite its own command line. Half blocks showed up
+  as spaces, so it draws with ASCII characters.
 - The README has a GIF of each target.
